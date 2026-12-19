@@ -25,7 +25,7 @@ If any of these is missing, the variant will not compile.
 
 # Part 1 — Move a variant from the old project
 
-The old variant files are in `lyve/app/src/newAppName/`.
+In the old project, each variant has its own folder (`app/src/newAppName/`). Take the variant's files and values from there.
 
 ### Step 1 — App id and version
 
@@ -57,7 +57,7 @@ Sync gradle. Select `newAppNameDebug` from **Build Variants**.
 
 ### Step 3 — Firebase
 
-Copy `lyve/app/src/newAppName/google-services.json` to `app/src/newAppName/google-services.json`.
+Copy the variant's `google-services.json` file from the old project to `app/src/newAppName/`.
 
 ### Step 4 — Application ID
 
