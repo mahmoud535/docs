@@ -79,16 +79,30 @@ Copy these 3 files from `core/src/icommunity/java/com/moonshot/core/theme/` to
 
 - `Theme.kt` — no changes.
 - `Type.kt` — no changes.
-- `Color.kt` — change only the values below:
+- `Color.kt` — change the colors as below. Everything else stays the same.
 
-| What to change                                 | New value                                                   |
-|------------------------------------------------|-------------------------------------------------------------|
-| Material colors (`primaryLight` … all `*Light` / `*Dark` values) | Generate from the old `Primary` color with [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/) → Export → **Jetpack Compose** |
-| `Java` (highlighted text, positive actions)    | Old `Primary` color                                         |
-| `Cello` (text, buttons, login header)          | Dark shade of old `Primary`                                 |
-| `PoloBlue` (dimmed text)                       | Muted shade of old `Primary`                                |
-| `Zircon` (text fields, light backgrounds)      | Very light shade of old `Primary`                           |
-| `WarrantyTextColor`                            | Old `Color400`                                              |
+**a) Find the brand color.** Open the variant's `Color.kt` in the old project and copy the value of
+`Primary`. This is the brand color (almazaBay: `#05C3DE`).
+
+**b) Generate the Material colors.**
+
+1. Open [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/).
+2. Set the **Primary** color to the brand color.
+3. Click **Export** → **Jetpack Compose** and open the exported `Color.kt`.
+4. Copy every value from the top of that file (`primaryLight` down to `surfaceContainerHighestDarkHighContrast`)
+   into our `Color.kt`. The names are the same, so just replace the values.
+
+**c) Set the 4 brand colors.** Shared screens use these names directly. Take the values from the
+**Tonal palettes** section in Material Theme Builder:
+
+| Name       | Where it appears                                  | Value                              | almazaBay  |
+|------------|---------------------------------------------------|------------------------------------|------------|
+| `Java`     | Highlighted text, links                           | The brand color                    | `#05C3DE`  |
+| `Cello`    | Main text, buttons, login header, status bar      | **Primary** palette, tone **20** (very dark) | `#00363F`  |
+| `PoloBlue` | Dimmed text                                       | **Secondary** palette, tone **60–70** (soft) | `#76A5B0`  |
+| `Zircon`   | Text field and light backgrounds                  | **Primary** palette, tone **95–98** (very light) | `#E7FAFF`  |
+
+**d) Set `WarrantyTextColor`** to the value of `Color400` in the old variant's `Color.kt`.
 
 > Do not add or remove any color name. All variants must have the same names.
 
